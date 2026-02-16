@@ -11,7 +11,8 @@ export async function POST(request: Request) {
   try {
     const body = await request.json();
     const { parentId, deviceToken } = deviceTokenSchema.parse(body);
-
+    console.log("[DEVICE_TOKEN] Registering device token for parent:", parentId);
+    console.log("[DEVICE_TOKEN] Device token:", deviceToken);
     // Upsert device token based on parentId and deviceToken
     const tokenRecord = await prisma.deviceToken.upsert({
       where: {
